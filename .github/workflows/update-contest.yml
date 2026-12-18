@@ -41,7 +41,8 @@ jobs:
           fi
 
           HTTP_STATUS=$(curl -s -w "%{http_code}" \
-            "https://clist.by/api/v2/contest/?username=${CLIST_USERNAME}&api_key=${CLIST_API_KEY}&upcoming=true&limit=500&order_by=start" \
+            "https://clist.by/api/v2/contest/?upcoming=true&limit=500&order_by=start" \
+            -H "Authorization: ApiKey ${CLIST_USERNAME}:${CLIST_API_KEY}" \
             -H "Accept: application/json" \
             -H "User-Agent: ${CF_USER_AGENT}" \
             -H "Cookie: cf_clearance=${CF_CLEARANCE}; csrftoken=${CSRF_TOKEN}" \
